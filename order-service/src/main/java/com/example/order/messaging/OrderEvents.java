@@ -56,4 +56,13 @@ public final class OrderEvents {
             Long customerId,
             BigDecimal totalAmount
     ) {}
+    public record OrderFailedEvent(
+            Long orderId,
+            Long customerId,
+            String reason
+    ) {}
+  public record OrderConfirmedEvent(
+    Long orderId,
+    Long customerId
+) {}
 }

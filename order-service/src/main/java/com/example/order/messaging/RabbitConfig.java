@@ -17,7 +17,10 @@ public class RabbitConfig {
     public TopicExchange orderExchange() {
         return new TopicExchange(Messaging.ORDER_EXCHANGE, true, false);
     }
-
+    @Bean
+    public TopicExchange orderFailedExchange() {
+        return new TopicExchange(Messaging.ORDER_FAILED_EXCHANGE, true, false);
+    }
     @Bean
     public TopicExchange inventoryExchange() {
         return new TopicExchange(Messaging.INVENTORY_EXCHANGE, true, false);

@@ -112,16 +112,21 @@ import java.util.*;
   order.setStatus(OrderStatus.FAILED);
   order.setFailureReason(e.reason());
   repo.save(order);
+  afterCommit(() -> publisher.orderFailed(order));
  }
   //payment service has already recorder payment
  @Transactional public void paymentSucceeded(PaymentSuccessfulEvent e){
   Order order=repo.findById(e.orderId()).orElse(null);if(order==null||order.getStatus()!=OrderStatus.PENDING_PAYMENT)return;
   order.setStatus(OrderStatus.CONFIRMED);order.setPaymentId(e.paymentId());repo.save(order);
+  afterCommit(() -> publisher.orderConfirmed(order));
  }
+ 
   //payment failed
  @Transactional public void paymentFailed(PaymentFailedEvent e){
   Order order=repo.findById(e.orderId()).orElse(null);
   if(order==null||order.getStatus()==OrderStatus.CONFIRMED||order.getStatus()==OrderStatus.FAILED)return;
-  order.setStatus(OrderStatus.FAILED);order.setFailureReason(e.reason());repo.save(order);
+  order.setStatus(OrderStatus.FAILED);order.setFailureReason(e.reason());
+  repo.save(order);
+  afterCommit(() -> publisher.orderFailed(order));
  }
 }
